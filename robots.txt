@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nokgna.github.io/sitemap.xml

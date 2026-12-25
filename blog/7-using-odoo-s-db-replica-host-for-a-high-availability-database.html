@@ -3,15 +3,33 @@
 
 <head>
     <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Using Odoo's --db_replica_host for a High-Availability Database — Jadir Ibna Hasan</title>
     <meta name="description" content="How read replicas, Odoo 20 database controls, and a reliable PostgreSQL topology work together.">
+    <meta name="color-scheme" content="light dark">
+    <meta name="theme-color" content="#faf8eb" media="(prefers-color-scheme: light)">
+    <meta name="theme-color" content="#14161f" media="(prefers-color-scheme: dark)">
+    <link rel="canonical" href="https://nokgna.github.io/blog/7-using-odoo-s-db-replica-host-for-a-high-availability-database.html">
+    <meta property="og:type" content="article">
+    <meta property="og:title" content="Using Odoo&#x27;s --db_replica_host for a High-Availability Database — Jadir Ibna Hasan">
+    <meta property="og:description" content="How read replicas, Odoo 20 database controls, and a reliable PostgreSQL topology work together.">
+    <meta property="og:url" content="https://nokgna.github.io/blog/7-using-odoo-s-db-replica-host-for-a-high-availability-database.html">
+    <meta property="og:site_name" content="Jadir Ibna Hasan">
+    <meta property="og:image" content="https://nokgna.github.io/assets/img/og-cover.jpg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:image:alt" content="Jadir Ibna Hasan — Senior Software Engineer, Python and Odoo">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Using Odoo&#x27;s --db_replica_host for a High-Availability Database — Jadir Ibna Hasan">
+    <meta name="twitter:description" content="How read replicas, Odoo 20 database controls, and a reliable PostgreSQL topology work together.">
+    <meta name="twitter:image" content="https://nokgna.github.io/assets/img/og-cover.jpg">
+    <link rel="icon" href="../assets/img/favicon.ico" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="../assets/img/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="../assets/img/favicon-32.png">
+    <link rel="apple-touch-icon" href="../assets/img/apple-touch-icon.png">
     <link rel="stylesheet" href="../assets/bootstrap/css/bootstrap.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Montserrat:400,700,800&amp;display=swap">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Lato:400,700,400italic,700italic&amp;display=swap">
     <link rel="stylesheet" href="../assets/fonts/font-awesome.min.css">
-    <link rel="stylesheet" href="../assets/css/styles.min.css">
-    <link rel="stylesheet" href="../assets/css/custom.css">
+    <link rel="stylesheet" href="../assets/css/custom.min.css">
     <script>
         (function () {
             var stored = localStorage.getItem("theme");
@@ -19,6 +37,30 @@
             document.documentElement.setAttribute("data-bs-theme", stored || (prefersDark ? "dark" : "light"));
         })();
     </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "BlogPosting",
+      "headline": "Using Odoo's --db_replica_host for a High-Availability Database",
+      "description": "How read replicas, Odoo 20 database controls, and a reliable PostgreSQL topology work together.",
+      "datePublished": "2026-09-01",
+      "url": "https://nokgna.github.io/blog/7-using-odoo-s-db-replica-host-for-a-high-availability-database.html",
+      "mainEntityOfPage": "https://nokgna.github.io/blog/7-using-odoo-s-db-replica-host-for-a-high-availability-database.html",
+      "author": {
+        "@type": "Person",
+        "name": "Jadir Ibna Hasan",
+        "url": "https://nokgna.github.io/"
+      },
+      "publisher": {
+        "@type": "Person",
+        "name": "Jadir Ibna Hasan",
+        "url": "https://nokgna.github.io/"
+      },
+      "image": "https://nokgna.github.io/assets/img/og-cover.jpg",
+      "inLanguage": "en"
+    }
+    </script>
+    <noscript><style>[data-aos]{opacity:1!important;transform:none!important}</style></noscript>
 </head>
 
 <body id="page-top">
@@ -26,7 +68,7 @@
     <nav class="navbar navbar-expand-lg fixed-top text-uppercase" id="mainNav">
         <div class="container">
             <a class="navbar-brand" href="../index.html">Jadir Ibna Hasan</a>
-            <button id="themeToggle" class="theme-toggle ms-auto me-2" aria-label="Toggle dark mode" title="Toggle dark mode"><i class="fa fa-moon-o"></i></button>
+            <button id="themeToggle" type="button" class="theme-toggle ms-auto me-2" aria-label="Switch to dark mode" aria-pressed="false" title="Switch to dark mode"><i class="fa fa-moon-o"></i></button>
             <button data-bs-toggle="collapse" data-bs-target="#navbarResponsive" class="navbar-toggler text-white rounded" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation"><i class="fa fa-bars"></i></button>
             <div class="collapse navbar-collapse" id="navbarResponsive">
                 <ul class="navbar-nav ms-auto">
@@ -173,6 +215,16 @@ db_replica_port = 5432</code></pre>
                     <a class="btn btn-ak-outline" href="mailto:jadiribnahasan@gmail.com"><i class="fa fa-envelope me-2"></i>Discuss this article</a>
                 </div>
             </div>
+            <nav class="article-pager" aria-label="More articles">
+                <a class="pager-prev" href="8-what-is-pgvector-integration-in-odoo-20.html">
+                    <span class="pager-label"><i class="fa fa-arrow-left me-1" aria-hidden="true"></i>Newer article</span>
+                    <span class="pager-title">What Is pgvector Integration in Odoo 20?</span>
+                </a>
+                <a class="pager-next" href="3-what-i-learned-structuring-an-odoo-19-custom-addon.html">
+                    <span class="pager-label">Older article<i class="fa fa-arrow-right ms-1" aria-hidden="true"></i></span>
+                    <span class="pager-title">What I Learned Structuring an Odoo 19 Custom Addon</span>
+                </a>
+            </nav>
         </article>
     </main>
 
@@ -180,35 +232,35 @@ db_replica_port = 5432</code></pre>
         <div class="container">
             <div class="row text-center">
                 <div class="col-md-4 mb-4 mb-lg-0">
-                    <h5 class="mb-3">Location</h5>
-                    <p class="mb-0" style="color: rgba(255,255,255,0.82);">Dhaka, Bangladesh</p>
+                    <h3 class="mb-3">Location</h3>
+                    <p class="mb-0">Dhaka, Bangladesh</p>
                 </div>
                 <div class="col-md-4 mb-4 mb-lg-0">
-                    <h5 class="mb-3">Around the Web</h5>
+                    <h3 class="mb-3">Around the Web</h3>
                     <ul class="list-inline mb-0">
-                        <li class="list-inline-item"><a class="btn-social" role="button" href="https://github.com/jadiribnahasan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github fa-fw"></i></a></li>
-                        <li class="list-inline-item"><a class="btn-social" role="button" href="https://bd.linkedin.com/in/jadiribnahasan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin fa-fw"></i></a></li>
-                        <li class="list-inline-item"><a class="btn-social" role="button" href="mailto:jadiribnahasan@gmail.com" aria-label="Email"><i class="fa fa-envelope fa-fw"></i></a></li>
-                        <li class="list-inline-item"><a class="btn-social" role="button" href="https://angkon.cloud" target="_blank" rel="noopener" aria-label="Website"><i class="fa fa-globe fa-fw"></i></a></li>
+                        <li class="list-inline-item"><a class="btn-social" href="https://github.com/jadiribnahasan" target="_blank" rel="noopener" aria-label="GitHub"><i class="fa fa-github fa-fw"></i></a></li>
+                        <li class="list-inline-item"><a class="btn-social" href="https://bd.linkedin.com/in/jadiribnahasan" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fa fa-linkedin fa-fw"></i></a></li>
+                        <li class="list-inline-item"><a class="btn-social" href="mailto:jadiribnahasan@gmail.com" aria-label="Email"><i class="fa fa-envelope fa-fw"></i></a></li>
+                        <li class="list-inline-item"><a class="btn-social" href="https://angkon.cloud" target="_blank" rel="noopener" aria-label="Website"><i class="fa fa-globe fa-fw"></i></a></li>
                     </ul>
                 </div>
                 <div class="col-md-4">
-                    <h5 class="mb-3">About</h5>
-                    <p class="mb-0" style="color: rgba(255,255,255,0.82);">Building dependable software, sharing what I learn, and turning complex problems into clear systems.</p>
+                    <h3 class="mb-3">About</h3>
+                    <p class="mb-0">Building dependable software, sharing what I learn, and turning complex problems into clear systems.</p>
                 </div>
             </div>
             <div class="footer-bottom">
                 <span>© 2026 Jadir Ibna Hasan. All rights reserved.</span>
                 <a class="footer-visitors" href="https://hits.sh/nokgna.github.io/" target="_blank" rel="noopener" title="Visitor statistics">
-                    <img src="https://hits.sh/nokgna.github.io.svg?label=visitors&color=406b74&labelColor=1f2231&style=flat-square" alt="Site visitor counter">
+                    <img src="https://hits.sh/nokgna.github.io.svg?label=visitors&color=406b74&labelColor=1f2231&style=flat-square" alt="Site visitor counter" width="80" height="20" loading="lazy" decoding="async">
                 </a>
             </div>
         </div>
     </footer>
 
-    <div class="scroll-to-top position-fixed rounded" id="scrollTop"><a class="text-center d-block rounded text-white" href="#page-top"><i class="fa fa-chevron-up"></i></a></div>
-    <script src="../assets/bootstrap/js/bootstrap.min.js"></script>
-    <script src="../assets/js/main.js"></script>
+    <div class="scroll-to-top position-fixed rounded" id="scrollTop"><a class="text-center d-block rounded text-white" href="#page-top" aria-label="Back to top" title="Back to top"><i class="fa fa-chevron-up" aria-hidden="true"></i></a></div>
+    <script src="../assets/bootstrap/js/bootstrap.min.js" defer></script>
+    <script src="../assets/js/main.js" defer></script>
 </body>
 
 </html>

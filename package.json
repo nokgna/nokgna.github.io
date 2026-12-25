@@ -1,0 +1,12 @@
+{
+  "name": "nokgna-portfolio",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Static portfolio for Jadir Ibna Hasan",
+  "scripts": {
+    "build:css": "cleancss -o assets/css/custom.min.css assets/css/custom.css"
+  },
+  "devDependencies": {
+    "clean-css-cli": "^5.6.3"
+  }
+}
